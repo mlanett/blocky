@@ -75,16 +75,19 @@ button:active { transform: translateY(1px); }
 
 #board {
   position: relative;
+  /* content-box: width/height describe the playfield exactly, so piece
+     coordinates (multiples of --cell) line up with the border. */
+  box-sizing: content-box;
   width: calc(var(--cell) * 4);
   height: calc(var(--cell) * 5);
   background: #14161b;
   border: 6px solid var(--wood-dark);
-  border-bottom: 6px solid transparent; /* exit gap rendered below */
-  border-radius: 6px;
+  border-bottom: none; /* exit gap drawn by ::after */
+  border-radius: 6px 6px 0 0;
   box-shadow: 0 8px 32px rgba(0, 0, 0, 0.5);
 }
 
-/* Bottom border with a gap in the middle two columns */
+/* Bottom border with a gap exactly over the middle two columns (the exit) */
 #board::after {
   content: "";
   position: absolute;
@@ -93,8 +96,8 @@ button:active { transform: translateY(1px); }
   bottom: -6px;
   height: 6px;
   background:
-    linear-gradient(var(--wood-dark), var(--wood-dark)) left / calc((100% - var(--cell) * 2) / 2) 100% no-repeat,
-    linear-gradient(var(--wood-dark), var(--wood-dark)) right / calc((100% - var(--cell) * 2) / 2) 100% no-repeat;
+    linear-gradient(var(--wood-dark), var(--wood-dark)) left / calc(var(--cell) + 6px) 100% no-repeat,
+    linear-gradient(var(--wood-dark), var(--wood-dark)) right / calc(var(--cell) + 6px) 100% no-repeat;
 }
 
 .piece {
