@@ -5,6 +5,7 @@ import {
   applyMove,
   canMove,
   isWin,
+  exitPieceId,
   parsePuzzle,
 } from "../engine/board";
 import { solveGrid } from "../solver/solve";
@@ -196,11 +197,8 @@ function hint() {
 
 function onWin() {
   won = true;
-  // Find the boss piece and animate it sliding out over the exit.
-  let bossId: number | null = null;
-  for (let c = 0; c < grid.length; c++) {
-    if (grid[c] !== null) { bossId = grid[c]; break; }
-  }
+  // Animate the boss (the piece occupying the exit cells) sliding out.
+  const bossId = exitPieceId(grid);
   const el = bossId !== null ? pieceEls.get(bossId) : null;
   const finish = () => {
     const p = puzzles[puzzleIdx];

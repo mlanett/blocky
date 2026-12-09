@@ -190,6 +190,14 @@ export function isWin(grid: Grid): boolean {
 }
 
 /**
+ * The piece id occupying the exit cells, or null if the board is not won.
+ * This is the boss piece whenever isWin() is true.
+ */
+export function exitPieceId(grid: Grid): number | null {
+  return isWin(grid) ? grid[idx(1, 3)] : null;
+}
+
+/**
  * Canonical key for a grid, treating pieces of the same shape as
  * interchangeable. Used for solver dedup.
  */
