@@ -68,6 +68,10 @@ function loadPuzzle(i: number) {
   won = false;
   overlayEl.classList.add("hidden");
   parEl.textContent = p.optimalMoves != null ? `par ${p.optimalMoves}` : "";
+  // Rebuild piece elements from scratch: elements carry per-puzzle state
+  // (exiting class, inline styles) that must not leak across puzzles.
+  for (const el of pieceEls.values()) el.remove();
+  pieceEls.clear();
   render();
   renderStats();
 }
