@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Blocky — Klotski</title>
+  <link rel="stylesheet" href="./style.css" />
+</head>
+<body>
+  <main>
+    <h1>Blocky <span class="subtitle">Klotski 4×5</span></h1>
+
+    <div class="toolbar">
+      <label>
+        Puzzle
+        <select id="puzzle-select"></select>
+      </label>
+      <button id="undo-btn" title="Undo (U)">Undo</button>
+      <button id="reset-btn" title="Reset (R)">Reset</button>
+      <button id="hint-btn" title="Hint (H)">Hint</button>
+      <span class="stats">
+        Moves: <strong id="move-count">0</strong>
+        <span id="par" class="par"></span>
+      </span>
+    </div>
+
+    <div id="board-wrap">
+      <div id="board"></div>
+      <div id="overlay" class="hidden">
+        <div class="overlay-card">
+          <h2 id="overlay-title">Solved!</h2>
+          <p id="overlay-text"></p>
+          <button id="overlay-next">Next puzzle</button>
+        </div>
+      </div>
+    </div>
+
+    <p class="help">
+      Click a piece to select it, then use arrow keys / WASD to slide it.
+      Get the red block to the bottom-middle exit.
+    </p>
+  </main>
+  <script type="module" src="./main.ts"></script>
+</body>
+</html>

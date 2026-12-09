@@ -1,0 +1,84 @@
+{
+  "generated": "2026-12-09T00:16:14.285Z",
+  "source": "games.txt",
+  "puzzles": [
+    {
+      "name": "Level 1",
+      "rows": [
+        "SBBS",
+        "SBBS",
+        ".HH.",
+        "VVVV",
+        "VVVV"
+      ],
+      "solved": true,
+      "optimalMoves": 47,
+      "statesVisited": 1664
+    },
+    {
+      "name": "Level 2",
+      "rows": [
+        "SVVV",
+        "SVVV",
+        "HHSS",
+        "HHBB",
+        "..BB"
+      ],
+      "solved": true,
+      "optimalMoves": 124,
+      "statesVisited": 37922
+    },
+    {
+      "name": "Classic 81",
+      "rows": [
+        "VBBV",
+        "VBBV",
+        "VHHV",
+        "VSSV",
+        "S..S"
+      ],
+      "solved": true,
+      "optimalMoves": 116,
+      "statesVisited": 24030
+    },
+    {
+      "name": "Century 100",
+      "rows": [
+        "SBBS",
+        "VBBS",
+        "VVV.",
+        "SVV.",
+        "SHHS"
+      ],
+      "solved": true,
+      "optimalMoves": 58,
+      "statesVisited": 55464
+    },
+    {
+      "name": "Super Century 138",
+      "rows": [
+        ".BB.",
+        "VBBV",
+        "VHHV",
+        "VSSV",
+        "VSSV"
+      ],
+      "solved": true,
+      "optimalMoves": 114,
+      "statesVisited": 23709
+    },
+    {
+      "name": "Warm-Up - 37",
+      "rows": [
+        "SBBS",
+        "VBBV",
+        "VHHV",
+        "SVVS",
+        ".VV."
+      ],
+      "solved": false,
+      "optimalMoves": null,
+      "statesVisited": 16
+    }
+  ]
+}
