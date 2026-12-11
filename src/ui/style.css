@@ -106,11 +106,42 @@ button:active { transform: translateY(1px); }
   background: linear-gradient(135deg, var(--wood), var(--wood-dark));
   box-shadow: inset 0 2px 3px rgba(255, 255, 255, 0.35),
     inset 0 -3px 5px rgba(0, 0, 0, 0.18), 0 2px 6px rgba(0, 0, 0, 0.35);
-  cursor: pointer;
+  cursor: grab;
+  touch-action: none; /* dragging must not scroll the page */
+  user-select: none;
+  -webkit-user-select: none;
   transition: left 90ms ease-out, top 90ms ease-out, transform 90ms ease-out;
   display: flex;
   align-items: center;
   justify-content: center;
+}
+
+.piece.dragging {
+  cursor: grabbing;
+  transition: none; /* follow the pointer 1:1 while dragging */
+  z-index: 10;
+  filter: brightness(1.06);
+  box-shadow: inset 0 2px 3px rgba(255, 255, 255, 0.35),
+    inset 0 -3px 5px rgba(0, 0, 0, 0.18), 0 6px 18px rgba(0, 0, 0, 0.5);
+}
+
+/* Clickable highlight showing where a selected piece can slide */
+.move-target {
+  position: absolute;
+  border-radius: 8px;
+  background: rgba(111, 168, 220, 0.18);
+  border: 2px dashed rgba(111, 168, 220, 0.55);
+  cursor: pointer;
+  animation: target-in 120ms ease-out;
+}
+
+.move-target:hover {
+  background: rgba(111, 168, 220, 0.32);
+}
+
+@keyframes target-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
 }
 
 .piece.boss {
